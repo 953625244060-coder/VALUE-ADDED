@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Portfolio Registration Form</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eaf0f8;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            width: 60%;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px gray;
+        }
+
+        h1 {
+            text-align: center;
+            color: #263b70;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 7px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            height: 80px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: #263b70;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #405ca5;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e5f5e9;
+            border-radius: 8px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Personal Portfolio Form</h1>
+
+    <form id="portfolioForm">
+
+        <h3>1. Personal Details</h3>
+
+        <label>Full Name</label>
+        <input type="text" id="name" placeholder="Enter your name" required>
+
+        <label>Email Address</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+
+        <label>Phone Number</label>
+        <input type="tel" id="phone" placeholder="Enter your phone number" required>
+
+        <label>Date of Birth</label>
+        <input type="date" id="dob">
+
+        <label>Address</label>
+        <textarea id="address" placeholder="Enter your address"></textarea>
+
+        <h3>2. Education Details</h3>
+
+        <label>College Name</label>
+        <input type="text" id="college" placeholder="Enter college name">
+
+        <label>Department</label>
+        <input type="text" id="department" placeholder="Enter department">
+
+        <label>Degree</label>
+        <select id="degree">
+            <option value="">Select Degree</option>
+            <option>B.Sc</option>
+            <option>BCA</option>
+            <option>B.Com</option>
+            <option>B.E</option>
+            <option>B.Tech</option>
+            <option>MCA</option>
+            <option>M.Sc</option>
+        </select>
+
+        <label>Year of Passing</label>
+        <input type="number" id="year" placeholder="Enter passing year">
+
+        <h3>3. Skills</h3>
+
+        <label>Technical Skills</label>
+        <textarea id="skills" placeholder="HTML, CSS, Java, Python..."></textarea>
+
+        <label>Programming Languages</label>
+        <input type="text" id="languages" placeholder="C, C++, Java, Python">
+
+        <h3>4. Project Details</h3>
+
+        <label>Project Title</label>
+        <input type="text" id="project" placeholder="Enter project title">
+
+        <label>Project Description</label>
+        <textarea id="description" placeholder="Describe your project"></textarea>
+
+        <h3>5. Additional Details</h3>
+
+        <label>Career Objective</label>
+        <textarea id="objective" placeholder="Enter your career objective"></textarea>
+
+        <label>LinkedIn Profile</label>
+        <input type="url" id="linkedin" placeholder="LinkedIn URL">
+
+        <label>GitHub Profile</label>
+        <input type="url" id="github" placeholder="GitHub URL">
+
+        <button type="submit">Submit Details</button>
+
+    </form>
+
+    <div id="result">
+        <h3>Submitted Successfully!</h3>
+        <p id="output"></p>
+    </div>
+
+</div>
+
+<script>
+
+document.getElementById("portfolioForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let phone = document.getElementById("phone").value;
+    let college = document.getElementById("college").value;
+    let department = document.getElementById("department").value;
+    let skills = document.getElementById("skills").value;
+    let project = document.getElementById("project").value;
+
+    document.getElementById("output").innerHTML =
+        "Name: " + name + "<br>" +
+        "Email: " + email + "<br>" +
+        "Phone: " + phone + "<br>" +
+        "College: " + college + "<br>" +
+        "Department: " + department + "<br>" +
+        "Skills: " + skills + "<br>" +
+        "Project: " + project;
+
+    document.getElementById("result").style.display = "block";
+
+});
+
+</script>
+
+</body>
+</html>

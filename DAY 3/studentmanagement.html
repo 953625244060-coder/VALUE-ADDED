@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Management System</title>
+
+<!-- CSS Styling -->
+<style>
+
+/* General webpage design */
+body {
+font-family: Arial, sans-serif;
+background-color: #eaf0f8;
+margin: 0;
+padding: 20px;
+}
+
+/* Main container */
+.container {
+max-width: 750px;
+margin: auto;
+background: white;
+padding: 25px;
+border-radius: 12px;
+box-shadow: 0 4px 10px #0002;
+}
+
+/* Heading */
+h1 {
+text-align: center;
+color: #243e75;
+
+}
+
+h2 {
+color: #243e75;
+}
+
+/* Input fields */
+input {
+width: 95%;
+padding: 12px;
+margin: 8px 0;
+border: 1px solid #ccc;
+border-radius: 5px;
+}
+
+/* Buttons */
+button {
+background-color: #3155a4;
+color: white;
+padding: 10px 18px;
+border: none;
+border-radius: 5px;
+cursor: pointer;
+margin: 5px;
+}
+
+button:hover {
+background-color: #192f69;
+}
+
+/* Student record card */
+.student-card {
+background: #f0f4ff;
+padding: 15px;
+margin-top: 12px;
+border-left: 5px solid #3155a4;
+border-radius: 6px;
+}
+
+/* Delete button */
+.delete-btn {
+background-color: #dc3545;
+}
+
+/* Message */
+#message {
+color: green;
+font-weight: bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Student Management System</h1>
+
+<p>HTML, CSS and JavaScript ES6+ Mini Project</p>
+
+<h2>Add Student Details</h2>
+
+<!-- Student input form -->
+<form id="studentForm">
+
+<input type="text"
+id="name"
+placeholder="Enter Student Name"
+required>
+
+<input type="text"
+id="roll"
+placeholder="Enter Roll Number"
+required>
+
+<input type="number"
+id="mark"
+placeholder="Enter Mark (0-100)"
+min="0"
+max="100"
+required>
+
+<button type="submit">Add Student</button>
+
+</form>
+
+<p id="message"></p>
+
+<hr>
+
+<h2>Search Student</h2>
+
+<!-- Search input -->
+<input type="text"
+id="search"
+placeholder="Search by student name">
+
+<h2>Student Records</h2>
+
+<!-- Student records will appear here -->
+<div id="studentList"></div>
+
+<p id="total"></p>
+
+</div>
+
+<script>
+
+// ========================================
+// 1. ES6+ FEATURES
+// ========================================
+
+// const is used to declare a constant
+const college = "ABC Engineering College";
+
+// let is used to declare a variable
+let students = [];
+
+// Load saved records from Local Storage
+// JSON.parse converts JSON text into JavaScript data
+try {
+students = JSON.parse(
+localStorage.getItem("students")
+) || [];
+} catch (error) {
+students = [];
+}
+
+console.log("College Name:", college);
+
+// ========================================
+// 2. OOP - CLASS AND OBJECT
+// ========================================
+
+// Class is a blueprint for creating objects
+
+class Student {
+
+// Constructor initializes student details
+constructor(name, roll, mark) {
+
+this.id = Date.now();
+this.name = name;
+this.roll = roll;
+this.mark = Number(mark);
+
+}
+
+// Method to calculate student grade
+getGrade() {
+
+if (this.mark >= 90) return "A+";
+if (this.mark >= 80) return "A";
+if (this.mark >= 70) return "B";
+if (this.mark >= 60) return "C";
+
+return "Needs Improvement";
+}
+
+}
+
+// ========================================
+// 3. DOM MANIPULATION
+// ========================================
+
+// Access HTML elements using their IDs
+
+const form = document.getElementById("studentForm");
+
+const studentList =
+document.getElementById("studentList");
+
+const message =
+document.getElementById("message");
+
+const search =
+
+document.getElementById("search");
+
+const total =
+document.getElementById("total");
+
+// ========================================
+// 4. LOCAL STORAGE
+// ========================================
+
+// Save student records in browser storage
+
+const saveData = () => {
+
+localStorage.setItem(
+"students",
+JSON.stringify(students)
+);
+
+};
+
+// ========================================
+// 5. DISPLAY STUDENT RECORDS
+// ========================================
+
+// Arrow function to display student details
+
+const displayStudents = (data = students) => {
+
+// Clear previous records
+studentList.innerHTML = "";
+
+// Check whether records exist
+if (data.length === 0) {
+
+studentList.textContent =
+"No student records found.";
+
+}
+
+// forEach loops through student records
+data.forEach(student => {
+
+// Create a new HTML card
+const card = document.createElement("div");
+
+card.className = "student-card";
+
+// Create heading
+const heading = document.createElement("h3");
+heading.textContent = student.name;
+
+// Create student details
+const roll = document.createElement("p");
+roll.textContent = "Roll Number: " + student.roll;
+
+const mark = document.createElement("p");
+mark.textContent = "Mark: " + student.mark;
+
+// Create grade object to use the class method
+const studentObject = Object.assign(
+Object.create(Student.prototype),
+student
+);
+
+const grade = document.createElement("p");
+grade.textContent =
+"Grade: " + studentObject.getGrade();
+
+// Create delete button
+const deleteButton =
+document.createElement("button");
+
+deleteButton.textContent = "Delete";
+
+deleteButton.className = "delete-btn";
+
+deleteButton.dataset.id = student.id;
+
+// Add elements to the card
+card.append(
+heading,
+roll,
+mark,
+grade,
+deleteButton
+);
+
+// Add card to webpage
+
+studentList.appendChild(card);
+
+});
+
+// Display total student count
+total.textContent =
+"Total Students: " + students.length;
+
+};
+
+// ========================================
+// 6. EVENT HANDLING
+// ========================================
+
+// Listen for form submission
+
+form.addEventListener("submit", (event) => {
+
+// Prevent page refresh
+event.preventDefault();
+
+// Get input values
+const name =
+document.getElementById("name").value.trim();
+
+const roll =
+document.getElementById("roll").value.trim();
+
+const mark =
+
+Number(document.getElementById("mark").value);
+
+// Validate mark
+if (mark < 0 || mark > 100) {
+
+message.textContent =
+"Enter marks between 0 and 100.";
+
+return;
+}
+
+// Check duplicate roll number
+const exists = students.some(
+student => student.roll === roll
+);
+
+if (exists) {
+
+message.textContent =
+"Roll Number Already Exists!";
+
+return;
+}
+
+// Create a new student object
+const newStudent =
+new Student(name, roll, mark);
+
+// Spread operator adds the new student
+students = [...students, newStudent];
+
+// Save data
+saveData();
+
+// Display updated records
+displayStudents();
+
+// Show success message
+message.textContent =
+"Student Added Successfully!";
+
+// Clear input fields
+form.reset();
+
+});
+
+// ========================================
+// 7. DELETE STUDENT
+// ========================================
+
+// Event delegation handles delete button clicks
+
+studentList.addEventListener("click", (event) => {
+
+if (event.target.classList.contains("delete-btn")) {
+
+// Get selected student ID
+const id = Number(event.target.dataset.id);
+
+// Filter removes the selected student
+students = students.filter(
+student => student.id !== id
+);
+
+// Save updated records
+saveData();
+
+// Refresh student display
+displayStudents();
+
+message.textContent =
+"Student Deleted Successfully!";
+
+}
+
+});
+
+// ========================================
+// 8. SEARCH USING ES6+
+// ========================================
+
+// Listen for typing in search box
+
+search.addEventListener("input", () => {
+
+// Convert search text to lowercase
+const searchValue =
+search.value.toLowerCase();
+
+// Filter matching student names
+const filteredStudents = students.filter(
+student =>
+student.name.toLowerCase()
+.includes(searchValue)
+);
+
+// Display matching records
+displayStudents(filteredStudents);
+
+});
+
+// ========================================
+// 9. INITIAL DISPLAY
+// ========================================
+
+// Display previously saved records
+displayStudents();
+
+console.log("Student Management System Started!");
+
+</script>
+
+</body>
+</html>

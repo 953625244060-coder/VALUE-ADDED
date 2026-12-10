@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eaf0f8;
+            padding: 30px;
+        }
+
+        .container {
+            width: 50%;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        h1 {
+            text-align: center;
+            color: #263b70;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 7px;
+            border: 1px solid gray;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .gender input {
+            width: auto;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: #263b70;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #405ca5;
+        }
+
+        #result {
+            display: none;
+            background: #e0f5e5;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student Registration Form</h1>
+
+    <form id="registrationForm">
+
+        <h3>Personal Information</h3>
+
+        <label>Student Name</label>
+        <input type="text" id="name" required>
+
+        <label>Register Number</label>
+        <input type="text" id="regno" required>
+
+        <label>Email Address</label>
+        <input type="email" id="email" required>
+
+        <label>Phone Number</label>
+        <input type="tel" id="phone"
+               pattern="[0-9]{10}"
+               maxlength="10" required>
+
+        <label>Date of Birth</label>
+        <input type="date" id="dob" required>
+
+        <label>Gender</label>
+        <select id="gender" required>
+            <option value="">Select Gender</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+        </select>
+
+        <h3>Academic Information</h3>
+
+        <label>Department</label>
+        <select id="department" required>
+            <option value="">Select Department</option>
+            <option>Computer Science</option>
+            <option>Information Technology</option>
+            <option>Commerce</option>
+            <option>Mathematics</option>
+            <option>Electronics</option>
+        </select>
+
+        <label>Course</label>
+        <select id="course" required>
+            <option value="">Select Course</option>
+            <option>B.Sc</option>
+            <option>BCA</option>
+            <option>B.Com</option>
+            <option>B.E</option>
+            <option>B.Tech</option>
+        </select>
+
+        <label>Year of Study</label>
+        <select id="year" required>
+            <option value="">Select Year</option>
+            <option>1st Year</option>
+            <option>2nd Year</option>
+            <option>3rd Year</option>
+            <option>4th Year</option>
+        </select>
+
+        <h3>Other Information</h3>
+
+        <label>Address</label>
+        <textarea id="address" rows="4"
+                  placeholder="Enter your address"
+                  required></textarea>
+
+        <label>Parent Name</label>
+        <input type="text" id="parent" required>
+
+        <label>Parent Phone Number</label>
+        <input type="tel" id="parentphone"
+               pattern="[0-9]{10}"
+               maxlength="10" required>
+
+        <button type="submit">Register</button>
+
+        <button type="reset">Reset</button>
+
+    </form>
+
+    <div id="result">
+        <h3>Registration Successful!</h3>
+        <p id="output"></p>
+    </div>
+
+</div>
+
+<script>
+
+document.getElementById("registrationForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let regno = document.getElementById("regno").value;
+    let email = document.getElementById("email").value;
+    let phone = document.getElementById("phone").value;
+    let gender = document.getElementById("gender").value;
+    let department = document.getElementById("department").value;
+    let course = document.getElementById("course").value;
+    let year = document.getElementById("year").value;
+
+    document.getElementById("output").innerHTML =
+        "Student Name: " + name + "<br>" +
+        "Register Number: " + regno + "<br>" +
+        "Email: " + email + "<br>" +
+        "Phone: " + phone + "<br>" +
+        "Gender: " + gender + "<br>" +
+        "Department: " + department + "<br>" +
+        "Course: " + course + "<br>" +
+        "Year: " + year;
+
+    document.getElementById("result").style.display = "block";
+
+});
+
+</script>
+
+</body>
+</html>

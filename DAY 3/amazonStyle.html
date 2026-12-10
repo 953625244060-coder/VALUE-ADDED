@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Online Shopping Store</title>
+
+<style>
+body {
+font-family: Arial, sans-serif;
+margin: 0;
+background: #f1f3f6;
+}
+
+header {
+background: #131921;
+color: white;
+padding: 18px;
+text-align: center;
+}
+
+.container {
+width: 90%;
+margin: 20px auto;
+}
+
+h2 {
+color: #222;
+
+}
+
+.form-box {
+background: white;
+padding: 20px;
+border-radius: 8px;
+margin-bottom: 25px;
+}
+
+input, textarea {
+width: 100%;
+padding: 10px;
+margin: 8px 0;
+box-sizing: border-box;
+}
+
+button {
+background: #ff9900;
+border: none;
+padding: 10px 18px;
+cursor: pointer;
+border-radius: 4px;
+font-weight: bold;
+}
+
+button:hover {
+background: #e68a00;
+}
+
+.search-box {
+
+margin-bottom: 20px;
+}
+
+.product-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 20px;
+}
+
+.product-card {
+background: white;
+padding: 15px;
+border-radius: 8px;
+box-shadow: 0 2px 6px #ccc;
+text-align: center;
+}
+
+.product-card img {
+width: 100%;
+height: 180px;
+object-fit: contain;
+}
+
+.product-card h3 {
+min-height: 40px;
+}
+
+.price {
+color: #b12704;
+font-size: 20px;
+
+font-weight: bold;
+}
+
+.rating {
+color: #e68a00;
+}
+
+.delete-btn {
+background: #dc3545;
+color: white;
+margin-top: 10px;
+}
+
+#message {
+color: green;
+font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>My Online Shopping Store</h1>
+<p>Amazon-Style Product Management System</p>
+</header>
+
+<div class="container">
+
+<!-- ADD PRODUCT FORM -->
+
+<div class="form-box">
+<h2>Add New Product</h2>
+
+<form id="productForm">
+
+<input type="text" id="name"
+placeholder="Enter Product Name" required>
+
+<input type="number" id="price"
+placeholder="Enter Price" min="1" required>
+
+<input type="text" id="image"
+placeholder="Enter Product Image URL" required>
+
+<input type="number" id="rating"
+placeholder="Enter Rating (1 to 5)"
+min="1" max="5" step="0.1" required>
+
+<textarea id="description"
+placeholder="Enter Product Description"
+required></textarea>
+
+<button type="submit">Add Product</button>
+
+</form>
+
+<p id="message"></p>
+</div>
+
+<!-- SEARCH -->
+
+<h2>Available Products</h2>
+
+<div class="search-box">
+<input type="text" id="search"
+placeholder="Search products...">
+</div>
+
+<!-- PRODUCT CARDS -->
+<div class="product-grid" id="productList"></div>
+
+</div>
+
+<script>
+
+// STEP 1: Get HTML elements
+const productForm = document.getElementById("productForm");
+const productList = document.getElementById("productList");
+const searchInput = document.getElementById("search");
+const message = document.getElementById("message");
+
+// STEP 2: Sample products
+const sampleProducts = [
+{
+id: 1,
+name: "Wireless Headphones",
+price: 1499,
+image: "https://placehold.co/300x200?text=Headphones",
+rating: 4.5,
+description: "High quality wireless headphones."
+},
+
+{
+id: 2,
+name: "Smart Watch",
+price: 2499,
+image: "https://placehold.co/300x200?text=Smart+Watch",
+rating: 4.2,
+description: "Smart watch with fitness tracking."
+},
+{
+id: 3,
+name: "Laptop",
+price: 45999,
+image: "https://placehold.co/300x200?text=Laptop",
+rating: 4.8,
+description: "Powerful laptop for students."
+}
+];
+
+// STEP 3: Store products in Local Storage
+function saveProducts() {
+localStorage.setItem(
+"products",
+JSON.stringify(products)
+);
+}
+
+// STEP 4: Fetch products from Local Storage
+async function fetchProducts() {
+
+try {
+
+const storedData = localStorage.getItem("products");
+
+if (storedData) {
+return JSON.parse(storedData);
+} else {
+return sampleProducts;
+}
+
+} catch (error) {
+console.log("Error loading products:", error);
+return sampleProducts;
+}
+}
+
+// STEP 5: Display product cards
+function displayProducts(data) {
+
+productList.innerHTML = "";
+
+if (data.length === 0) {
+productList.textContent = "No products found.";
+return;
+}
+
+data.forEach(product => {
+
+// Create card
+const card = document.createElement("div");
+card.className = "product-card";
+
+// Product image
+const image = document.createElement("img");
+image.src = product.image;
+image.alt = product.name;
+
+// Product name
+const name = document.createElement("h3");
+name.textContent = product.name;
+
+// Product price
+const price = document.createElement("p");
+price.className = "price";
+price.textContent = "₹" + product.price;
+
+// Product rating
+const rating = document.createElement("p");
+rating.className = "rating";
+rating.textContent = "★ " + product.rating + " / 5";
+
+// Product description
+const description = document.createElement("p");
+description.textContent = product.description;
+
+// Delete button
+const deleteButton = document.createElement("button");
+deleteButton.textContent = "Delete";
+deleteButton.className = "delete-btn";
+deleteButton.dataset.id = product.id;
+
+// Add elements to card
+
+card.append(
+image,
+name,
+price,
+rating,
+description,
+deleteButton
+);
+
+// Add card to page
+productList.appendChild(card);
+
+});
+}
+
+// STEP 6: Add a new product
+let products = [];
+
+productForm.addEventListener("submit", function(event) {
+
+event.preventDefault();
+
+const newProduct = {
+id: Date.now(),
+name: document.getElementById("name").value.trim(),
+price: Number(document.getElementById("price").value),
+image: document.getElementById("image").value.trim(),
+rating: Number(document.getElementById("rating").value),
+description: document.getElementById("description").value.trim()
+};
+
+if (
+!newProduct.name ||
+!newProduct.image ||
+!newProduct.description ||
+newProduct.price <= 0 ||
+newProduct.rating < 1 ||
+newProduct.rating > 5
+) {
+message.textContent = "Please enter valid product details.";
+return;
+}
+
+// Spread operator adds the new product
+products = [...products, newProduct];
+
+// Save data
+saveProducts();
+
+// Display updated products
+displayProducts(products);
+
+message.textContent = "Product added successfully!";
+
+// Clear form
+productForm.reset();
+
+});
+
+// STEP 7: Search products
+
+searchInput.addEventListener("input", function() {
+
+const searchText = searchInput.value.toLowerCase();
+
+const filteredProducts = products.filter(product =>
+product.name.toLowerCase().includes(searchText)
+);
+
+displayProducts(filteredProducts);
+
+});
+
+// STEP 8: Delete products
+productList.addEventListener("click", function(event) {
+
+if (event.target.classList.contains("delete-btn")) {
+
+const productId = Number(event.target.dataset.id);
+
+products = products.filter(product =>
+product.id !== productId
+);
+
+saveProducts();
+displayProducts(products);
+
+message.textContent = "Product deleted successfully!";
+}
+
+});
+
+// STEP 9: Load saved products when page opens
+async function initializeStore() {
+
+products = await fetchProducts();
+
+// Save sample products on first visit
+saveProducts();
+
+displayProducts(products);
+}
+
+// Start application
+initializeStore();
+
+</script>
+
+</body>
+</html>
