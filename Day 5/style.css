@@ -1,0 +1,345 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #080817;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 15px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 15% 20%, #40106a 0%, transparent 35%),
+    radial-gradient(circle at 85% 80%, #092f50 0%, transparent 35%),
+    linear-gradient(135deg, #080817, #15102b, #080817);
+}
+
+/* Background glowing circles */
+.app::before,
+.app::after {
+  content: "";
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.55;
+  animation: floatGlow 7s infinite alternate ease-in-out;
+  pointer-events: none;
+}
+
+.app::before {
+  background: #a020f0;
+  top: -80px;
+  left: -70px;
+}
+
+.app::after {
+  background: #00c8ff;
+  bottom: -80px;
+  right: -70px;
+  animation-delay: 2s;
+}
+
+@keyframes floatGlow {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(50px, 40px);
+  }
+}
+
+/* Main Game Card */
+.game-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 32px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  border-radius: 25px;
+  color: white;
+  background: rgba(23, 22, 48, 0.88);
+  border: 1px solid rgba(180, 130, 255, 0.35);
+  box-shadow:
+    0 0 25px rgba(153, 50, 255, 0.2),
+    0 20px 60px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(18px);
+  animation: cardAppear 0.8s ease;
+}
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Heading */
+h1 {
+  font-size: 30px;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 8px;
+  text-shadow: 0 0 18px #a855f7;
+}
+
+.subtitle {
+  color: #b8b5d5;
+  font-size: 13px;
+  margin-bottom: 28px;
+}
+
+/* Difficulty */
+.level-section {
+  margin-bottom: 22px;
+  text-align: left;
+}
+
+.level-section label {
+  display: block;
+  color: #d8c8ff;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+
+select,
+input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #55427e;
+  border-radius: 12px;
+  font-size: 15px;
+  font-family: inherit;
+  color: white;
+  background: #211c3c;
+  outline: none;
+  margin-bottom: 15px;
+  transition: 0.3s;
+}
+
+select:focus,
+input:focus {
+  border-color: #c084fc;
+  box-shadow: 0 0 15px rgba(192, 132, 252, 0.3);
+}
+
+select option {
+  background: #211c3c;
+  color: white;
+}
+
+/* Timer */
+.timer-box {
+  padding: 20px;
+  margin-bottom: 22px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #3c1767, #192a57);
+  border: 1px solid #8855ce;
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.2);
+  color: #e9d5ff;
+}
+
+.timer-box span {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.timer-box h2 {
+  font-size: 38px;
+  color: #ffffff;
+  margin-top: 5px;
+  text-shadow: 0 0 15px #c084fc;
+}
+
+/* Stats */
+.stats,
+.score-items {
+  display: flex;
+  justify-content: space-around;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.stats > div,
+.score-items > div {
+  flex: 1;
+  padding: 13px 5px;
+  background: #211d3b;
+  border: 1px solid #44365e;
+  border-radius: 13px;
+  transition: 0.3s;
+}
+
+.stats > div:hover,
+.score-items > div:hover {
+  transform: translateY(-5px);
+  border-color: #c084fc;
+  box-shadow: 0 0 15px rgba(192, 132, 252, 0.2);
+}
+
+.stats h3,
+.score-items h3 {
+  font-size: 23px;
+  color: #d8a7ff;
+}
+
+.stats p,
+.score-items p {
+  color: #b8b5d5;
+  font-size: 11px;
+}
+
+/* Message */
+.message {
+  min-height: 48px;
+  padding: 13px;
+  background: rgba(132, 75, 190, 0.15);
+  border: 1px solid rgba(192, 132, 252, 0.3);
+  border-radius: 12px;
+  margin-bottom: 18px;
+  color: #e9d5ff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Buttons */
+button {
+  width: 100%;
+  border: none;
+  padding: 14px;
+  margin-bottom: 13px;
+  border-radius: 12px;
+  color: white;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.2);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.start-btn {
+  background: linear-gradient(135deg, #a855f7, #6d28d9);
+  box-shadow: 0 5px 20px rgba(168, 85, 247, 0.35);
+}
+
+.check-btn {
+  background: linear-gradient(135deg, #06b6d4, #2563eb);
+  box-shadow: 0 5px 20px rgba(6, 182, 212, 0.25);
+}
+
+.hint-btn {
+  background: linear-gradient(135deg, #f59e0b, #ea580c);
+  box-shadow: 0 5px 20px rgba(245, 158, 11, 0.2);
+}
+
+.restart-btn {
+  background: linear-gradient(135deg, #10b981, #059669);
+}
+
+/* Scoreboard */
+.scoreboard {
+  border-top: 1px solid #44365e;
+  padding-top: 22px;
+  margin-top: 18px;
+}
+
+.scoreboard h2 {
+  color: #e9d5ff;
+  font-size: 21px;
+  margin-bottom: 18px;
+}
+
+/* Popup */
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  backdrop-filter: blur(8px);
+}
+
+.popup {
+  width: 100%;
+  max-width: 340px;
+  padding: 30px;
+  border-radius: 22px;
+  text-align: center;
+  color: white;
+  background: linear-gradient(145deg, #29204b, #17152e);
+  border: 1px solid #a855f7;
+  box-shadow: 0 0 35px rgba(168, 85, 247, 0.4);
+  animation: popupShow 0.4s ease;
+}
+
+@keyframes popupShow {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.popup h2 {
+  color: #d8a7ff;
+  margin-bottom: 14px;
+}
+
+.popup p {
+  color: #d1c9e8;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.popup button {
+  background: linear-gradient(135deg, #a855f7, #6d28d9);
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+  .game-card {
+    padding: 23px 18px;
+  }
+
+  h1 {
+    font-size: 25px;
+  }
+
+  .timer-box h2 {
+    font-size: 32px;
+  }
+}
